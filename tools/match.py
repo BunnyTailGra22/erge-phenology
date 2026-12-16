@@ -160,6 +160,21 @@ def rank_registry(registry):
     return registry
 
 
+def tag_of(rid):
+    """掛牌編號正規化：全形、空白、『27.1』『2.0』這類寫法收斂成同一個鍵。"""
+    text = (rid or "").replace("．", ".").replace("－", "-").strip()
+    if text.endswith(".0"):
+        text = text[:-2]
+    return text.replace(".", "-")
+
+
+def _tag_index(master_rows):
+    """物種 + 掛牌編號 → 主檔列；同一組在主檔出現不只一次就不採用。"""
+    seen = collections.Counter((r["species"], tag_of(r["rid"])) for r in master_rows if tag_of(r["rid"]))
+    return {(r["species"], tag_of(r["rid"])): i for i, r in enumerate(master_rows)
+            if tag_of(r["rid"]) and seen[(r["species"], tag_of(r["rid"]))] == 1}
+
+
 def _index(master_rows):
     """主檔的三層索引：嚴格鍵 → 忽略左右 → 只看物種。"""
     strict, no_side, species_only = {}, {}, {}
@@ -201,6 +216,23 @@ def match_year(master_rows, rows, locked=(), fallback_log=None):
     # 只替有觀測值的列配對。留白的列不帶任何資訊，配上了也不會改變輸出，
     # 卻會佔掉名額、把真正有資料的列擠掉，所以直接略過。
     order = [i for i, r in enumerate(rows) if r["has_data"]]
+    # 第 0 層：同物種且同掛牌編號。編號整體不穩定，不能當主鍵；但物種相同、
+    # 編號也相同（且在主檔唯一）時幾乎不會是別株。沒有這層時，主檔在某株
+    # 前面插入一株同種新個體（2026 的『山羊耳』『頷垂豆』），行走順序整串
+    # 位移，往年 39-1、56 號的紀錄就會被接到新插入的那株上。
+    tags = _tag_index(master_rows)
+    for i in order:
+        r = rows[i]
+        tag = tag_of(r["rid"])
+        if not tag:
+            continue
+        for species in r["candidates"]:
+            cand = tags.get((species, tag))
+            if cand is not None and cand not in taken:
+                mapping[i] = cand
+                taken.add(cand)
+                break
+
     tiers = (
         lambda r, sp, rk: strict.get((sp, r["form"], r["side_n"], rk[0])),
         lambda r, sp, rk: no_side.get((sp, r["form"], rk[1])),

@@ -7,7 +7,6 @@
    "2025",
    "2026"
   ],
-  "n_individuals": 136,
   "master_year": "2026",
   "phases": {
    "leaf": [
@@ -53,10 +52,6 @@
    "2025": "v1",
    "2026": "v1"
   },
-  "segments": [
-   "火|蜀道>迎賓亭",
-   "火|迎賓亭>主峰"
-  ],
   "survey_days": {
    "2022": [
     1,
@@ -129,30 +124,26 @@
     null
    ]
   },
+  "unreadable": 34,
+  "generated": "2026-12-16",
+  "asof": "2026-11-19",
+  "taxonomy_source": "TaiCoL 為主，iNaturalist 為輔",
+  "corrections": "1 株主檔已除名、保留歷史",
+  "n_individuals": 136,
+  "segments": [
+   "火|蜀道>迎賓亭",
+   "火|迎賓亭>主峰"
+  ],
   "n_gone_cells": 10,
   "n_alive": 125,
   "n_dead": 11,
-  "unreadable": 34,
-  "generated": "2026-11-23",
-  "asof": "2026-11-19",
-  "taxonomy_source": "TaiCoL 為主，iNaturalist 為輔",
-  "corrections": "1 筆同物種遞補；1 株主檔已除名、保留歷史",
   "changelog": {
    "n": 136,
-   "prev_n": 193,
-   "delta_n": -57,
-   "by_year": {
-    "2026": 107
-   },
+   "prev_n": 136,
+   "delta_n": 0,
+   "by_year": {},
    "new_species": [],
-   "cleanup": {
-    "n": 57,
-    "segments": [
-     "羊腸小徑",
-     "天梯",
-     "土之道"
-    ]
-   }
+   "since": "2026-11-19"
   }
  },
  "individuals": [
@@ -4093,7 +4084,7 @@
       null,
       null,
       null,
-      3,
+      null,
       null
      ],
      "flower": [
@@ -4127,18 +4118,18 @@
     },
     "2023": {
      "leaf": [
-      3,
       null,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
      ],
      "flower": [
       null,
@@ -4171,18 +4162,18 @@
     },
     "2024": {
      "leaf": [
-      3,
-      2,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
      ],
      "flower": [
       null,
@@ -4190,7 +4181,7 @@
       null,
       null,
       null,
-      3,
+      null,
       null,
       null,
       null,
@@ -4215,18 +4206,18 @@
     },
     "2025": {
      "leaf": [
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
      ],
      "flower": [
       null,
@@ -4375,10 +4366,6 @@
     ]
    },
    "obs_years": [
-    "2022",
-    "2023",
-    "2024",
-    "2025",
     "2026"
    ],
    "cites": null,
@@ -7065,12 +7052,12 @@
       null,
       null,
       null,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
      ],
      "flower": [
       null,
@@ -7306,9 +7293,7 @@
      false
     ]
    },
-   "obs_years": [
-    "2023"
-   ],
+   "obs_years": [],
    "cites": null,
    "endemic": false,
    "fam": "虎皮楠科",
@@ -17150,7 +17135,7 @@
       null,
       null,
       null,
-      null,
+      3,
       null
      ],
      "flower": [
@@ -17184,18 +17169,18 @@
     },
     "2023": {
      "leaf": [
+      3,
       null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
      ],
      "flower": [
       null,
@@ -17228,18 +17213,18 @@
     },
     "2024": {
      "leaf": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
      ],
      "flower": [
       null,
@@ -17247,7 +17232,7 @@
       null,
       null,
       null,
-      null,
+      3,
       null,
       null,
       null,
@@ -17272,18 +17257,18 @@
     },
     "2025": {
      "leaf": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
      ],
      "flower": [
       null,
@@ -17432,6 +17417,10 @@
     ]
    },
    "obs_years": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
     "2026"
    ],
    "cites": null,
@@ -24025,6 +24014,331 @@
    "obs": {
     "2022": {
      "leaf": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "flower": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "fruit": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "2023": {
+     "leaf": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "flower": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "fruit": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "2024": {
+     "leaf": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "flower": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "fruit": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "2025": {
+     "leaf": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "flower": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "fruit": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "2026": {
+     "leaf": [
+      null,
+      null,
+      null,
+      null,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      null
+     ],
+     "flower": [
+      null,
+      null,
+      null,
+      null,
+      3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "fruit": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "gone": {
+    "2022": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "2023": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "2024": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "2025": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "2026": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "obs_years": [
+    "2026"
+   ],
+   "cites": null,
+   "endemic": false,
+   "fam": "豆科",
+   "fam_sci": "Fabaceae",
+   "gen": "頷垂豆屬",
+   "gen_sci": "Archidendron",
+   "iucn": "LC",
+   "order": "豆目",
+   "protected": null,
+   "redlist": "NLC",
+   "sci": "Archidendron lucidum",
+   "sensitive": null,
+   "taxsrc": "TaiCoL",
+   "threat": null,
+   "zh": "頷垂豆"
+  },
+  {
+   "uid": "U075",
+   "seq": 75,
+   "rid": "56",
+   "name": "頷垂豆",
+   "species": "頷垂豆",
+   "form": "0-喬木",
+   "side": "L",
+   "note": "豆科｜猴耳環屬｜花4-6月\n20160213 有嫩葉、但有枯死現象\n20180714 樹枝上有數個小蟻窩\n20190608 葉稀疏，有枯死現象\n20220101 後方枯木有裡白葉薯榔，結果過熟\n20240127 記錄樹幹底部新蘗",
+   "segment": "火|迎賓亭>主峰",
+   "alive": true,
+   "retired": false,
+   "obs": {
+    "2022": {
+     "leaf": [
       3,
       3,
       null,
@@ -24201,17 +24515,17 @@
     },
     "2026": {
      "leaf": [
-      null,
-      null,
-      null,
-      null,
       3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       null
      ],
      "flower": [
@@ -24219,7 +24533,7 @@
       null,
       null,
       null,
-      3,
+      null,
       null,
       null,
       null,
@@ -24321,331 +24635,6 @@
     "2023",
     "2024",
     "2025",
-    "2026"
-   ],
-   "cites": null,
-   "endemic": false,
-   "fam": "豆科",
-   "fam_sci": "Fabaceae",
-   "gen": "頷垂豆屬",
-   "gen_sci": "Archidendron",
-   "iucn": "LC",
-   "order": "豆目",
-   "protected": null,
-   "redlist": "NLC",
-   "sci": "Archidendron lucidum",
-   "sensitive": null,
-   "taxsrc": "TaiCoL",
-   "threat": null,
-   "zh": "頷垂豆"
-  },
-  {
-   "uid": "U075",
-   "seq": 75,
-   "rid": "56",
-   "name": "頷垂豆",
-   "species": "頷垂豆",
-   "form": "0-喬木",
-   "side": "L",
-   "note": "豆科｜猴耳環屬｜花4-6月\n20160213 有嫩葉、但有枯死現象\n20180714 樹枝上有數個小蟻窩\n20190608 葉稀疏，有枯死現象\n20220101 後方枯木有裡白葉薯榔，結果過熟\n20240127 記錄樹幹底部新蘗",
-   "segment": "火|迎賓亭>主峰",
-   "alive": true,
-   "retired": false,
-   "obs": {
-    "2022": {
-     "leaf": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "flower": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "fruit": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "2023": {
-     "leaf": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "flower": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "fruit": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "2024": {
-     "leaf": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "flower": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "fruit": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "2025": {
-     "leaf": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "flower": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "fruit": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "2026": {
-     "leaf": [
-      3,
-      1,
-      1,
-      2,
-      2,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      null
-     ],
-     "flower": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "fruit": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   },
-   "gone": {
-    "2022": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "2023": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "2024": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "2025": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "2026": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ]
-   },
-   "obs_years": [
     "2026"
    ],
    "cites": null,
@@ -30624,12 +30613,12 @@
       null,
       null,
       null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
      ],
      "flower": [
       null,
@@ -30866,6 +30855,7 @@
     ]
    },
    "obs_years": [
+    "2023",
     "2024",
     "2025",
     "2026"

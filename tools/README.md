@@ -117,9 +117,15 @@ python3 tools/build.py path/to/source.xlsx
 自動比對命中率約 97–99%；真的修不好的再寫進 `locked_matches.json`：
 
 ```json
-[{"name": "狹葉櫟", "nth": 1,
-  "master_species": "白背櫟", "master_form": "", "master_side": "R", "master_nth": 1}]
+[{"name": "山紅柿", "nth": 1, "years": ["2022", "2023", "2024", "2025"],
+  "master_species": "山羊耳", "master_form": "0-喬木", "master_side": "L", "master_nth": 1,
+  "why": "2026 重新辨識為山羊耳"}]
 ```
+
+`name` / `nth`＝該年度分頁上的名稱與同名第幾列；`master_*`＝主檔上的物種、形相、
+左右與同鍵第幾株。`years` 可省略，但**重新辨識（改了物種）時一定要寫**：新年度變成
+主檔後，舊名稱的第 1 列可能已經是別的列（例如主檔留下的空列），沒限定年度就會接錯。
+`why` 只給人看。
 
 ## 發布前把關 ｜ Pre-publish checks
 

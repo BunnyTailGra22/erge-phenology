@@ -222,6 +222,8 @@ def match_year(master_rows, rows, locked=(), fallback_log=None):
     # 位移，往年 39-1、56 號的紀錄就會被接到新插入的那株上。
     tags = _tag_index(master_rows)
     for i in order:
+        if i in mapping:
+            continue  # 人工鎖定優先
         r = rows[i]
         tag = tag_of(r["rid"])
         if not tag:

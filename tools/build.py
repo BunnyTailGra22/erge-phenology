@@ -219,7 +219,9 @@ def build(workbook_path, cache_path, locked_path, online=False, asof=None):
     # 由新到舊：較晚的年度先把除名個體接進登錄主檔，更早的年度才對得上它們。
     for y in reversed(years[:-1]):
         mapping, unmatched = match.match_year(
-            registry, rows[y], locked=locked, fallback_log=fallback_log)
+            registry, rows[y], fallback_log=fallback_log,
+            # 鎖定可限定年度（years）：同一個名稱在別的年度可能指另一列。
+            locked=[lk for lk in locked if y in lk.get("years", [y])])
         for i, j in mapping.items():
             individuals[j]["obs"][y] = rows[y][i]["obs"]
             individuals[j]["gone"][y] = rows[y][i].get("gone", empty_gone())

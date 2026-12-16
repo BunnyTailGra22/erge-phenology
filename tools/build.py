@@ -144,7 +144,17 @@ def load_years(workbook_path, warn=None):
     rows = {tab: sheet_parse.parse_year(wb[tab], warn) for tab in tabs}
     days = {tab: sheet_parse.survey_days(wb[tab]) for tab in tabs}
     books = {tab: sheet_parse.codebook_of(wb[tab]) for tab in tabs}
-    return tabs, rows, days, books
+    # 新年度分頁通常在第一次踏查前就先建好（複製上一年、清空月份格）。
+    # 還沒有任何踏查日也沒有任何觀測值的年度先不納入：否則它會立刻變成主檔、
+    # 儀表板多出一整年空白，而且「讀不到踏查日」的把關會擋下發布。
+    # 欄位仍照常解析，標題改錯會在這裡就報錯，不必等到填了資料才發現。
+    pending = [tab for tab in tabs
+               if not any(days[tab]) and not any(v is not None for r in rows[tab]
+                                                 for p in r["obs"].values() for v in p)]
+    if len(pending) == len(tabs):
+        pending = pending[:-1]  # 全部都是空的時，至少留一年讓後面的把關報錯
+    tabs = [tab for tab in tabs if tab not in pending]
+    return tabs, rows, days, books, pending
 
 
 def year_stats(year_rows, individuals, year, unmatched):
@@ -161,7 +171,9 @@ def year_stats(year_rows, individuals, year, unmatched):
 
 def build(workbook_path, cache_path, locked_path, online=False, asof=None):
     unreadable = []
-    years, raw, survey_days, codebooks = load_years(workbook_path, unreadable)
+    years, raw, survey_days, codebooks, pending = load_years(workbook_path, unreadable)
+    survey_days = {y: survey_days[y] for y in years}
+    codebooks = {y: codebooks[y] for y in years}
     master_year = years[-1]
 
     locked = []
@@ -283,6 +295,7 @@ def build(workbook_path, cache_path, locked_path, online=False, asof=None):
         "zeros": {y: sum(1 for ind in individuals
                          for p in ind["obs"][y].values() for v in p if v == 0) for y in years},
         "unreadable": unreadable,
+        "pending_years": pending,
     }
     return data, report
 
@@ -390,6 +403,9 @@ def summarize(data, report, previous):
     lines.append(f"  存活 {data['meta']['n_alive']} 株 / 已枯死 {data['meta']['n_dead']} 株"
                  f" / 標記『該月已不在』{data['meta']['n_gone_cells']} 個月格")
     lines.append(f"  各年踏查月數: {report['survey_months']}｜代號版本: {report['codebooks']}")
+    if report.get("pending_years"):
+        lines.append(f"  尚未開始的年度分頁（無踏查日、無觀測值，暫不納入）: "
+                     f"{'、'.join(report['pending_years'])}")
     if report["unreadable"]:
         tally = collections.Counter(w["text"] for w in report["unreadable"])
         lines.append(f"  非空但讀不懂的儲存格 {len(report['unreadable'])} 格（未納入）: "

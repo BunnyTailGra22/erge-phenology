@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>二格山稜線 · 植物物候趨勢</title>
-<meta name="description" content="二格山稜線「火之道」植物物候長期踏查 2022–2026：群落節律、物候期起始位移、個體月曆與調查覆蓋。荒野保護協會台北分會二格山組解說志工記錄。">
+<meta name="description" content="二格山稜線「火之道」植物物候長期踏查（2022 起）：群落節律、物候期起始位移、個體月曆與調查覆蓋。荒野保護協會台北分會二格山組解說志工記錄。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="二格山稜線 · 植物物候趨勢">
 <meta property="og:title" content="二格山稜線 · 植物物候趨勢">
-<meta property="og:description" content="火之道稜線 136 株 / 88 物種 / 2022–2026 月別物候踏查。群落節律、起始位移、個體月曆與調查覆蓋。">
+<meta property="og:description" content="火之道稜線 136 株 / 88 物種 / 2022 起逐月物候踏查。群落節律、起始位移、個體月曆與調查覆蓋。">
 <meta property="og:url" content="https://bunnytailgra22.github.io/erge-phenology/">
 <meta property="og:image" content="https://bunnytailgra22.github.io/erge-phenology/preview.png">
 <meta property="og:image:alt" content="二格山稜線植物物候儀表板畫面：群落物候曲線與個體月曆">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="二格山稜線 · 植物物候趨勢">
-<meta name="twitter:description" content="火之道稜線 136 株 / 88 物種 / 2022–2026 月別物候踏查。">
+<meta name="twitter:description" content="火之道稜線 136 株 / 88 物種 / 2022 起逐月物候踏查。">
 <meta name="twitter:image" content="https://bunnytailgra22.github.io/erge-phenology/preview.png">
 <style>
 :root{
@@ -175,7 +175,11 @@ window.DATA={"meta": {"years": ["2022", "2023", "2024", "2025", "2026"], "n_indi
 const D=window.DATA, M=D.meta, YEARS=M.years, LAST=YEARS[YEARS.length-1];
 const MONTHS=["1","2","3","4","5","6","7","8","9","10","11","12"];
 const PHASE={leaf:{cols:["--leaf1","--leaf2","--leaf3"]},flower:{cols:["--fl1","--fl2","--fl3"]},fruit:{cols:["--fr1","--fr2","--fr3"]}};
-const YCOL={};YEARS.forEach((y,k)=>{const ramp=["#b2b2b2","#c3cba8","#a9bf8a","#90b821","#587a30"];YCOL[y]=ramp[Math.max(0,ramp.length-YEARS.length+k)]||"#90b821";});YCOL[LAST]="#e8380d";
+// 舊→新：淡灰→綠，最新一年固定紅。多一階給第 6 年（2027 起），5 年時顏色與先前相同。
+const YCOL={};YEARS.forEach((y,k)=>{const ramp=["#d3d0c6","#b2b2b2","#c3cba8","#a9bf8a","#90b821","#587a30"];YCOL[y]=ramp[Math.max(0,ramp.length-YEARS.length+k)]||"#90b821";});YCOL[LAST]="#e8380d";
+// 2027 起的代號 v2（0–3）：分頁標題寫「0 空枝」即為 v2，由 build 記在 meta.codebook。
+const CB=M.codebook||{}, isV2=y=>CB[y]==="v2";
+const V2C={leaf:["#f0ede2","#c9a227","#90b821","#587a30"],flower:["#f6efeb","#b98a7a","#f0987c","#e8380d"],fruit:["#f7f2e4","#a8854a","#ffd900","#cf9a00"]};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function lum(h){h=(h||"").replace('#','');if(h.length<6)return 1;return (0.299*parseInt(h.substr(0,2),16)+0.587*parseInt(h.substr(2,2),16)+0.114*parseInt(h.substr(4,2),16))/255;}
 function inkOn(h){return lum(h)>0.62?'#2b2b29':'#fff';}
@@ -259,6 +263,10 @@ const EN=()=>S.lang==='en';
 function t(k){const e=T[k];return e?(e[S.lang]||e.zh):k;}
 const PH_EN={leaf:["Bare / leafless","Budding / new leaf","Mature leaf"],flower:["No flower","Flower bud / swelling","Full bloom"],fruit:["No fruit","Ripening","Full ripe"]};
 function phLabs(ph){return EN()?PH_EN[ph]:M.phases[ph];}
+const PH2_EN={leaf:["Bare (before leaf-out)","Leaf fall","Budding / new leaf","Mature leaf"],flower:["No flower","Flowering ended","Flower bud / swelling","Open flowers"],fruit:["No fruit","Dropping / dispersing","Unripe fruit","Ripe fruit"]};
+function phLabs2(ph){return EN()?PH2_EN[ph]:M.phases2[ph];}
+// 月曆格的底色：v1 的 1–3 用物候色，v2 的 0–3 用 V2C（0 與 1 分得開）。
+function codeCol(ph,y,v){return isV2(y)?V2C[ph][Math.max(0,Math.min(3,v))]:css(PHASE[ph].cols[Math.max(0,Math.min(2,v-1))]);}
 function phName(ph){return t('ph_'+ph);}
 const FORMS={"0":{zh:"喬木",en:"Tree"},"1":{zh:"灌木",en:"Shrub"},"2":{zh:"草",en:"Herb"},"3":{zh:"附生",en:"Epiphyte"},"4":{zh:"藤",en:"Vine"}};
 function formKey(f){return ((f||"").split("-")[0]||"").trim();}
@@ -875,7 +883,7 @@ function viewIndividual(){
       const gy=(i.gone&&i.gone[y])||[];
       for(let m=0;m<12;m++){const x=padL+m*cell,v=o?o[ph][m]:null;
         const un=S.markUn&&!SURVEYED[y][m];
-        const base=v!=null?css(PHASE[ph].cols[Math.max(0,Math.min(2,v-1))]):"#fff";
+        const base=v!=null?codeCol(ph,y,v):"#fff";
         const fill=gy[m]?"#e2dfd5":(v!=null?base:(un?"url(#hat)":"#fff"));
         s+=`<rect x="${x+1}" y="${cy+1}" width="${cell-2}" height="${cell-2}" rx="4" fill="${fill}" stroke="${css('--line')}"/>`;
         if(gy[m])s+=txt(x+cell/2,cy+cell/2+4,"\u2715",{a:"middle",fs:11,fill:"#8a8575",fw:600});
@@ -883,8 +891,13 @@ function viewIndividual(){
     });
     s+="</svg>";
     const cols=PHASE[ph].cols;
+    const hasYr=y=>i.obs[y]&&["leaf","flower","fruit"].some(q=>i.obs[y][q].some(v=>v!=null));
+    const v2on=YEARS.some(y=>isV2(y)&&hasYr(y)), v1on=YEARS.some(y=>!isV2(y)&&hasYr(y));
+    const tag=(v,on)=>on&&v2on&&v1on?`<b style="margin-right:2px">${v}</b>`:"";
+    const lab2=phLabs2(ph);
     blocks+=`<div style="margin-bottom:14px"><div style="font-weight:600;margin-bottom:4px">${phName(ph)}</div>${s}
-      <div class="legend">`+[0,1,2].map(k=>`<span class="swatch"><i style="background:${css(cols[k])}"></i>${k+1} ${labs[k]}</span>`).join("")+
+      <div class="legend">`+(v1on||!v2on?tag("v1",true)+[0,1,2].map(k=>`<span class="swatch"><i style="background:${css(cols[k])}"></i>${k+1} ${labs[k]}</span>`).join(""):"")+
+      (v2on?(v1on?`<span style="flex-basis:100%;height:0"></span>`:"")+tag("v2",true)+[0,1,2,3].map(k=>`<span class="swatch"><i style="background:${V2C[ph][k]}"></i>${k} ${lab2[k]}</span>`).join(""):"")+
       `<span class="swatch"><i style="background:#fff;border:1px solid ${css('--line')}"></i>${t('absent')}</span>`+
       `<span class="swatch"><i style="background:#e2dfd5"></i>✕ ${t('goneLab')}</span>`+
       (S.markUn?`<span class="swatch"><i style="background:#f0ede2;border:1px solid #d6d1c0"></i>${t('unsurveyed')}</span>`:"")+`</div></div>`;
@@ -899,11 +912,11 @@ function viewIndividual(){
 
 // ===================== VIEW: 方法與代號 =====================
 function viewMethods(){
-  const cb=M.codebook||{}, v2y=Object.keys(cb).filter(y=>cb[y]==="v2");
+  const cb=CB, v2y=YEARS.filter(isV2), v1y=YEARS.filter(y=>!isV2(y));
+  const v1span=v1y.length?(v1y.length>1?`${v1y[0]}–${v1y[v1y.length-1]}`:v1y[0]):"—";
   const sw=(c,dash)=>`<span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${c};border:${dash?"1.5px dashed rgba(0,0,0,.55)":"1px solid rgba(0,0,0,.18)"};vertical-align:-2px;margin-right:6px"></span>`;
   const rowV1=(ph,cols)=>`<tr><td><b>${phName(ph)}</b></td>`+[0,1,2].map(k=>`<td>${sw(css(cols[k]),k===0)}${k+1} ${M.phases[ph][k]}</td>`).join("")+`<td class="muted">—</td></tr>`;
   const rowV2=(ph,labs,cols)=>`<tr><td><b>${phName(ph)}</b></td>`+labs.map((l,k)=>`<td>${sw(cols[k],k<=1)}${k} ${l}</td>`).join("")+`</tr>`;
-  const V2C={leaf:["#f0ede2","#c9a227","#90b821","#587a30"],flower:["#f6efeb","#b98a7a","#f0987c","#e8380d"],fruit:["#f7f2e4","#a8854a","#ffd900","#cf9a00"]};
   const cross=[["葉 空枝","Breaking leaf buds = no; Leaves = no","no leaf present (dormant)"],
     ["葉 落葉中","Falling leaves = yes","senescing leaf present"],
     ["葉 嫩芽／新嫩葉","Breaking leaf buds / Young leaves","breaking leaf bud · unfolded young leaf"],
@@ -919,14 +932,14 @@ function viewMethods(){
   const covRows=YEARS.map(y=>`<tr><td>${y}</td><td>${cb[y]||"v1"}</td><td class="n">${SURVEYED[y].filter(Boolean).length}/12</td>
      <td>${MONTHS.map((m,k)=>surveyDay(y,k)?`${k+1}/${surveyDay(y,k)}`:null).filter(Boolean).join("、")||"—"}</td></tr>`).join("");
   return card(t('vMet'),EN()?"What the codes mean, how the data was processed, and how to cite it.":"代號的意思、資料怎麼處理、以及如何引用。",
-   `<h3 style="font-size:14px;margin:4px 0 8px">${EN()?"Codebook v1 (2022–2026)":"代號 v1（2022–2026）"}</h3>
+   `<h3 style="font-size:14px;margin:4px 0 8px">${EN()?`Codebook v1 (${v1span})`:`代號 v1（${v1span}）`}</h3>
     <table class="tbl"><tr><th style="width:62px"></th><th>1</th><th>2</th><th>3</th><th>0</th></tr>
       ${rowV1("leaf",PHASE.leaf.cols)}${rowV1("flower",PHASE.flower.cols)}${rowV1("fruit",PHASE.fruit.cols)}</table>
-    <div class="note">${EN()?"In v1 the code 1 carries two opposite states — before the phenophase (bare / no flower / no fruit) and after it (leaf fall / end of flowering / fruit drop). Onset is therefore comparable across all years, but phenophase END and DURATION for 2022–2026 are inferred from position within the year, not recorded."
-      :"v1 的代號 1 同時裝著年週期兩端的兩種狀態：尚未開始（空枝／無花／無果）與已經結束（落葉／終花／掉落）。因此「起始」在各年都可直接比較，但 2022–2026 的「結束」與「物候期長度」是依年內位置推估，不是實測。"}</div>
+    <div class="note">${EN()?`In v1 the code 1 carries two opposite states — before the phenophase (bare / no flower / no fruit) and after it (leaf fall / end of flowering / fruit drop). Onset is therefore comparable across all years, but phenophase END and DURATION for ${v1span} are inferred from position within the year, not recorded.`
+      :`v1 的代號 1 同時裝著年週期兩端的兩種狀態：尚未開始（空枝／無花／無果）與已經結束（落葉／終花／掉落）。因此「起始」在各年都可直接比較，但 ${v1span} 的「結束」與「物候期長度」是依年內位置推估，不是實測。`}</div>
     <h3 style="font-size:14px;margin:18px 0 8px">${EN()?"Codebook v2 (from 2027)":"代號 v2（2027 起）"} ${v2y.length?`<span class="badge end">${EN()?"in use":"已啟用"}：${v2y.join("、")}</span>`:`<span class="badge warn">${EN()?"not yet in the sheet":"尚未在表中出現"}</span>`}</h3>
     <table class="tbl"><tr><th style="width:62px"></th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
-      ${rowV2("leaf",M.phases2.leaf,V2C.leaf)}${rowV2("flower",M.phases2.flower,V2C.flower)}${rowV2("fruit",M.phases2.fruit,V2C.fruit)}</table>
+      ${rowV2("leaf",phLabs2("leaf"),V2C.leaf)}${rowV2("flower",phLabs2("flower"),V2C.flower)}${rowV2("fruit",phLabs2("fruit"),V2C.fruit)}</table>
     <div class="note">${EN()?"v2 splits code 1 into 0 (not yet started) and 1 (finished), which makes end and duration measurable. v1 collapses to v2 by mapping 0 and 1 back to 1, so all existing charts stay valid."
       :"v2 把代號 1 拆成 0（尚未開始）與 1（已結束），「結束」與「長度」因此可被實測。v2 可無損退回 v1（0、1 併回 1），既有圖表全部仍然成立。"}</div>
     <h3 style="font-size:14px;margin:18px 0 8px">${EN()?"Crosswalk to USA-NPN / Plant Phenology Ontology":"USA-NPN / Plant Phenology Ontology 對照"}</h3>

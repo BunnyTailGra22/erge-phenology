@@ -1,7 +1,7 @@
 # 二格山稜線 · 植物物候趨勢 ｜ Mt. Erge Ridge · Plant Phenology
 
-火之道（Way of Fire）稜線步道 2022–2026 植物物候踏查的互動視覺化。
-An interactive visualization of plant phenology along the "Way of Fire" ridge trail of Mt. Erge (二格山), Taiwan, 2022–2026.
+火之道（Way of Fire）稜線步道 2022 年起逐月植物物候踏查的互動視覺化。
+An interactive visualization of plant phenology along the "Way of Fire" ridge trail of Mt. Erge (二格山), Taiwan, since 2022.
 
 🔗 **Live**: https://bunnytailgra22.github.io/erge-phenology/ ·
 🪲 **iNaturalist 專案 / project**: https://www.inaturalist.org/projects/erge-mountain-trail · **Beta**
@@ -16,7 +16,7 @@ An interactive visualization of plant phenology along the "Way of Fire" ridge tr
 
 ```mermaid
 flowchart TD
-  A["Google Sheet<br/>年度分頁 2022–2026<br/>year tabs"] -->|download| B["解析 Parse<br/>葉/花/果 × 12 月<br/>leaf/flower/fruit × 12 mo"]
+  A["Google Sheet<br/>年度分頁 2022–<br/>year tabs"] -->|download| B["解析 Parse<br/>葉/花/果 × 12 月<br/>leaf/flower/fruit × 12 mo"]
   B --> C["跨年個體比對<br/>Cross-year match<br/>複合鍵 + 鎖定校正<br/>composite key + locked fixes"]
   C --> D["TaiCoL 分類 Taxonomy<br/>學名·科屬·特有·保育<br/>cached, offline by default"]
   D --> E["phenology_data.json<br/>tidy 長表 / long table"]
@@ -25,14 +25,14 @@ flowchart TD
   F --> H["Google Drive"]
 ```
 
-Data scale: 136 tagged individuals · 5 years · 88 species · 45 families · 14 Taiwan endemics.
+Data scale (2022–2026): 136 tagged individuals · 5 years · 88 species · 45 families · 14 Taiwan endemics.
 
 ---
 
 ## English
 
 ### Overview
-A community survey records the seasonal rhythm — **leaf 🍃 / flower 🌸 / fruit 🌰** — of tagged plants along one ridge trail. This site turns five years of those records into an interactive dashboard for reading seasonal patterns and year-to-year shifts.
+A community survey records the seasonal rhythm — **leaf 🍃 / flower 🌸 / fruit 🌰** — of tagged plants along one ridge trail. This site turns the yearly records into an interactive dashboard for reading seasonal patterns and year-to-year shifts.
 
 ### Data model
 - One **sheet tab per survey year**; one **row per tagged individual**; columns hold the monthly phenophase state.
@@ -52,7 +52,7 @@ Names are resolved against the **Catalogue of Life in Taiwan (TaiCoL)** — Taiw
 3. **Individual calendar** — month × year grid per plant, with taxonomy & conservation badges; with no plant selected it lists every plant in scope to pick from.
 
 **Analysis** — trends across years
-4. **Community curve** — share of monitored individuals reaching a phenophase each month, 5 years overlaid.
+4. **Community curve** — share of monitored individuals reaching a phenophase each month, all years overlaid.
 5. **Onset shift** — per species, the onset month of each year and a linear slope (months / year).
 6. **Taxon trend** — active span & peak per year; roll up species → genus → family.
 7. **Species sequence** — individuals ordered by onset month (the seasonal relay).
@@ -79,7 +79,7 @@ The taxonomy cache is committed, so it normally runs offline in seconds. The bui
 Vanilla HTML / CSS / JS, hand-rolled SVG charts, no runtime dependencies. Brand palette from the 二格山 visual identity (荒野綠 / 黃 / 紅).
 
 ### Data sources & credits
-- **Phenology survey**: 二格山稜線踏查團隊 (Mt. Erge Ridge survey team), 2022–2026
+- **Phenology survey**: 二格山稜線踏查團隊 (Mt. Erge Ridge survey team), 2022–
 - **Taxonomy**: Catalogue of Life in Taiwan — TaiCoL (api.taicol.tw); iNaturalist
 - **iNaturalist project**: https://www.inaturalist.org/projects/erge-mountain-trail
 
@@ -91,7 +91,7 @@ Vanilla HTML / CSS / JS, hand-rolled SVG charts, no runtime dependencies. Brand 
 ## 繁體中文
 
 ### 簡介
-社群踏查記錄一條稜線步道上掛牌植物的季節節律 —— **葉 🍃 / 花 🌸 / 果 🌰**。本站把五年的記錄整理成互動式儀表板,用來閱讀季節型態與年際變化。
+社群踏查記錄一條稜線步道上掛牌植物的季節節律 —— **葉 🍃 / 花 🌸 / 果 🌰**。本站把歷年記錄整理成互動式儀表板,用來閱讀季節型態與年際變化。
 
 ### 資料模型
 - **每個踏查年一個分頁**;**每列一株掛牌個體**;欄位記錄各月的物候狀態。
@@ -111,7 +111,7 @@ Vanilla HTML / CSS / JS, hand-rolled SVG charts, no runtime dependencies. Brand 
 3. **個體物候月曆** —— 每株的 月 × 年 格圖,附分類與保育徽章;未選個體時列出範圍內所有個體可直接點選。
 
 **分析** —— 跨年趨勢
-4. **群落物候曲線** —— 各月達某物候相的受監測個體比例,5 年疊圖。
+4. **群落物候曲線** —— 各月達某物候相的受監測個體比例,歷年疊圖。
 5. **物候期起始位移** —— 各物種每年的起始月份與線性斜率(月/年)。
 6. **分類年際趨勢** —— 各年活躍區間與盛期;可由物種上捲到屬、科。
 7. **跨物種季節序列** —— 個體依起始月排序的季節接力。
@@ -138,7 +138,7 @@ python3 tools/build.py path/to/source.xlsx
 純 HTML / CSS / JS、手刻 SVG 圖表,無執行時相依。配色取自二格山視覺識別(荒野綠 / 黃 / 紅)。
 
 ### 資料來源與致謝
-- **物候踏查**:二格山稜線踏查團隊,2022–2026
+- **物候踏查**:二格山稜線踏查團隊,2022–
 - **分類**:臺灣物種名錄 TaiCoL(api.taicol.tw)、iNaturalist
 - **iNaturalist 專案**:https://www.inaturalist.org/projects/erge-mountain-trail
 
